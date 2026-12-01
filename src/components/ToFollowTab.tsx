@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {CardsCarousel,CarouselCard} from './CardsCarousel';
-import {GevaertPost} from './GevaertPost';
+const GevaertPost=React.lazy(()=>import('./GevaertPost').then(module=>({default:module.GevaertPost})));
 export const TO_FOLLOW_ARTICLES:CarouselCard[]=[
 {id:'gevaert',name:'François-Auguste Gevaert',dates:'1828–1908',image:import.meta.env.BASE_URL+'assets/gevaert.webp',quote:'',notableWork:'Fantasia',category:'to-follow',tags:[]}
 ];
