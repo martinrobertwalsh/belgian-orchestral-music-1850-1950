@@ -21,16 +21,16 @@ export const HomeColumns: React.FC<HomeColumnsProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-8 items-stretch">
         <div className="min-w-0 flex flex-col text-left bg-white border border-stone-300 rounded-xl p-4 sm:p-5 shadow-[0_14px_32px_-4px_rgba(28,25,23,0.42),0_6px_14px_-2px_rgba(28,25,23,0.28)] h-full"><h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 tracking-tight border-b border-stone-200 pb-2.5 mb-4">Featured Post</h2><p className="font-serif text-base text-stone-700 leading-relaxed">Belgian orchestral works will appear here as they are added.</p></div>
 
-        {/* 2. Archive — whole column clickable */}
+        {/* 2. Full Works — whole column clickable */}
         <button
           type="button"
           onClick={onOpenArchive}
           className="group min-w-0 flex flex-col text-left bg-white border border-stone-300 hover:border-amber-900/60 rounded-xl p-4 sm:p-5 shadow-[0_14px_32px_-4px_rgba(28,25,23,0.42),0_6px_14px_-2px_rgba(28,25,23,0.28)] transition-colors cursor-pointer h-full"
-          title="Open Archive section"
+          title="Open Full Works section"
         >
           <div className="flex items-baseline justify-between gap-2 border-b border-stone-200 pb-2.5 mb-4 w-full">
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors tracking-tight">
-              Archive{' '}
+              Full Works{' '}
               <span className="font-normal text-stone-500 text-base sm:text-lg">
                 &ndash; all complete works
               </span>
