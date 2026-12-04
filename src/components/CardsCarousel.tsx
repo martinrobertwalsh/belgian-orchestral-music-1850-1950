@@ -44,7 +44,7 @@ export const CardsCarousel: React.FC<CardsCarouselProps> = ({
   showAlphaIndex = false,
   alphaIndexTitle = 'Full Works Composers (A–Z)',
 }) => {
-  const selectCard=(id:string)=>{if(onSelectCard)rememberComposerVisit(id);try{sessionStorage.setItem('fc-current-composer:'+import.meta.env.BASE_URL,id);}catch{}onSelectCard?.(id);};
+  const selectCard=(id:string)=>{if(onSelectCard)rememberComposerVisit(id);try{sessionStorage.setItem('fc-current-composer:'+import.meta.env.BASE_URL,id);}catch{}onSelectCard?.(id);if(window.matchMedia('(max-width: 767px)').matches)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}));};
   useSharedComposer(cards,selectCard);
   const [controlsHost,setControlsHost]=useState<HTMLElement|null>(null);
   useEffect(()=>{setControlsHost(document.getElementById('carousel-top-controls'));},[]);
