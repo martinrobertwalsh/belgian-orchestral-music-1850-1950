@@ -1,3 +1,4 @@
+import {ArchiveAudioPlayer} from './ArchiveAudioPlayer';
 import React from 'react';
 import {ShowComposerHeading} from './PlayerHeading';
 import {FramedYouTubePlayer} from './FramedYouTubePlayer';
@@ -18,7 +19,7 @@ export function CompactRecordingPage({children}:{children:React.ReactElement}){
   if(Array.isArray(node))return node.map(walk);
   if(!React.isValidElement<Record<string,any>>(node))return node;
   const props=node.props;
-  if(node.type===FramedYouTubePlayer){top.push(React.cloneElement(node,{key:props.iframeId??props.src,className:'w-full max-w-md mt-0'}));players.set(top.length-1,players.size);return null;}
+  if((node.type===FramedYouTubePlayer||node.type===ArchiveAudioPlayer)){top.push(React.cloneElement(node,{key:props.iframeId??props.src,className:'w-full max-w-md mt-0'}));players.set(top.length-1,players.size);return null;}
   if(node.type==='h1'){if(!heading)heading=node;return null;}
   if((typeof props.id==='string'&&props.id.endsWith('-audio-selector'))||props['data-top-movement-controls']!==undefined)return null;
   if(typeof props.className==='string'&&props.className.split(' ').includes('audio-work-link'))return null;
