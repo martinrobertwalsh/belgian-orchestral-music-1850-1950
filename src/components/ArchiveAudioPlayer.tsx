@@ -10,7 +10,7 @@ import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',reserveLoadingSpace=false,title,src,movements=[],showBack=false,sample=false,visualizer=true,visualizerPeaks=[],audioLabel,audioRef,id}:{className?:string;reserveLoadingSpace?:boolean;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;visualizer?:boolean;visualizerPeaks?:readonly number[];audioLabel?:string;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string}){
+export function ArchiveAudioPlayer({className='',reserveLoadingSpace=true,title,src,movements=[],showBack=false,sample=false,visualizer=true,visualizerPeaks=[],audioLabel,audioRef,id}:{className?:string;reserveLoadingSpace?:boolean;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;visualizer?:boolean;visualizerPeaks?:readonly number[];audioLabel?:string;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
