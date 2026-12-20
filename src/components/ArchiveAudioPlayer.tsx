@@ -10,7 +10,7 @@ import {registerNavigationPlayer} from '../utils/navigationAudioFade';
 import {ComposerShareLink} from './ComposerShareLink';
 
 /** Direct Internet Archive audio, with native controls and the site's exit fade. */
-export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack=false,sample=false,visualizer=true,visualizerPeaks=[],audioLabel,audioRef,id}:{className?:string;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;visualizer?:boolean;visualizerPeaks?:readonly number[];audioLabel?:string;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string}){
+export function ArchiveAudioPlayer({className='',reserveLoadingSpace=false,title,src,movements=[],showBack=false,sample=false,visualizer=true,visualizerPeaks=[],audioLabel,audioRef,id}:{className?:string;reserveLoadingSpace?:boolean;title:string;src:string;movements?:Array<{label:string;time:number}>;showBack?:boolean;sample?:boolean;visualizer?:boolean;visualizerPeaks?:readonly number[];audioLabel?:string;audioRef?:React.RefObject<HTMLAudioElement|null>;id?:string}){
  const ownAudio=useRef<HTMLAudioElement>(null);const audio=audioRef??ownAudio;
  const root=useRef<HTMLDivElement>(null);
  useEffect(()=>{const article=root.current?.closest('article');const layout=sample?'sample-recording-layout':'full-recording-layout';article?.classList.add(layout);return()=>article?.classList.remove(layout);},[sample]);
@@ -58,7 +58,7 @@ export function ArchiveAudioPlayer({className='',title,src,movements=[],showBack
     <span role="status" className="audio-loading-label text-sm text-amber-900">Loading audio…</span>
    </div>}
    </div>
-   {showLoading&&<p role="status" className="mt-2 text-xs text-amber-900 [@media(pointer:coarse)]:hidden">Loading audio…</p>}
+   {(showLoading||reserveLoadingSpace)&&<p role={showLoading?"status":undefined} aria-hidden={!showLoading} className={"mt-2 text-xs text-amber-900 [@media(pointer:coarse)]:hidden"+(showLoading?"":" invisible")}>Loading audio…</p>}
    {error&&<p role="alert" className="mt-2 text-sm text-amber-900">{error} <button type="button" onClick={start} className="underline cursor-pointer">Retry</button></p>}
   </div>
   {(movements.length>0||hasMultipleMovements)&&<div className="recording-movement-buttons mt-4 flex flex-wrap justify-center gap-2">{hasMultipleMovements&&<button type="button" className="recording-play-all border border-stone-300 rounded bg-white px-3 py-1.5 font-serif text-sm cursor-pointer hover:bg-amber-50" onClick={playAll} aria-label={`Play all movements of ${label}`} title="Play all movements from the beginning">PLAY ALL</button>}{movements.map(movement=><button key={movement.label} type="button" className="border border-stone-300 rounded bg-white px-3 py-1.5 font-serif text-sm cursor-pointer hover:bg-amber-50" onClick={()=>{if(audio.current){audio.current.currentTime=movement.time;start();}}}>{movement.label}</button>)}</div>}
